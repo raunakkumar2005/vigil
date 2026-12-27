@@ -1,0 +1,98 @@
+{
+  "dataset": "IEEE-CIS Fraud Detection",
+  "selection_rule": "minimum validation total fraud cost, then maximum validation average precision",
+  "winner": "lightgbm",
+  "splits": {
+    "train": {
+      "rows": 413378,
+      "first_transaction_dt": 86400,
+      "last_transaction_dt": 10437996
+    },
+    "calibration": {
+      "rows": 29527,
+      "first_transaction_dt": 10438003,
+      "last_transaction_dt": 11246605
+    },
+    "threshold_tuning": {
+      "rows": 29527,
+      "first_transaction_dt": 11246665,
+      "last_transaction_dt": 12192842
+    },
+    "model_selection": {
+      "rows": 29527,
+      "first_transaction_dt": 12192900,
+      "last_transaction_dt": 13151840
+    },
+    "test": {
+      "rows": 88581,
+      "first_transaction_dt": 13151880,
+      "last_transaction_dt": 15811131
+    }
+  },
+  "cost_assumptions": {
+    "review_cost": 5.0,
+    "legitimate_block_cost": 25.0,
+    "approved_fraud_cost": "transaction_amount",
+    "approved_legitimate_cost": 0.0,
+    "blocked_fraud_cost": 0.0,
+    "review_assumption": "All reviewed fraud is intercepted."
+  },
+  "validation_model_selection": {
+    "logistic_regression": {
+      "rows": 29527,
+      "fraud_rows": 981,
+      "pr_auc_average_precision": 0.23101216599430324,
+      "recall_at_1pct_fpr": 0.17227319062181448,
+      "ece_15_bins": 0.006291775341407036,
+      "total_fraud_cost": 76998.742,
+      "approve_all_cost": 140325.815,
+      "action_counts": {
+        "approve": 21690,
+        "review": 7786,
+        "block": 51
+      }
+    },
+    "lightgbm": {
+      "rows": 29527,
+      "fraud_rows": 981,
+      "pr_auc_average_precision": 0.46488047595516285,
+      "recall_at_1pct_fpr": 0.39755351681957185,
+      "ece_15_bins": 0.008173169810573791,
+      "total_fraud_cost": 55584.07400000001,
+      "approve_all_cost": 140325.815,
+      "action_counts": {
+        "approve": 23892,
+        "review": 5390,
+        "block": 245
+      }
+    },
+    "pytorch_embeddings": {
+      "rows": 29527,
+      "fraud_rows": 981,
+      "pr_auc_average_precision": 0.33691060454786875,
+      "recall_at_1pct_fpr": 0.27217125382262997,
+      "ece_15_bins": 0.005684461038974654,
+      "total_fraud_cost": 60688.516,
+      "approve_all_cost": 140325.815,
+      "action_counts": {
+        "approve": 23618,
+        "review": 5841,
+        "block": 68
+      }
+    }
+  },
+  "test_winner": {
+    "rows": 88581,
+    "fraud_rows": 3083,
+    "pr_auc_average_precision": 0.48991529846106247,
+    "recall_at_1pct_fpr": 0.429776192020759,
+    "ece_15_bins": 0.00858763391092968,
+    "total_fraud_cost": 200842.812,
+    "approve_all_cost": 469608.52099999995,
+    "action_counts": {
+      "approve": 69108,
+      "review": 18472,
+      "block": 1001
+    }
+  }
+}

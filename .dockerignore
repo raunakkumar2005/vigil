@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!alembic.ini
+!migrations
+!vigil
+!api
+!artifacts
+!frontend
+!frontend/**
+**/__pycache__
+frontend/node_modules
+frontend/dist

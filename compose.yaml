@@ -1,0 +1,38 @@
+# Local development. Set environment overrides before using other credentials.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: vigil
+      POSTGRES_PASSWORD: vigil
+      POSTGRES_DB: vigil
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vigil -d vigil -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://vigil:vigil@db:5432/vigil
+      ARTIFACT_DIR: /artifacts
+      VIGIL_ANALYST_PASSWORD: ${VIGIL_ANALYST_PASSWORD:-vigil-analyst}
+      VIGIL_ADMIN_PASSWORD: ${VIGIL_ADMIN_PASSWORD:-vigil-admin}
+      VIGIL_API_KEY: ${VIGIL_API_KEY:-vigil-local-key}
+      VIGIL_REVIEW_SAMPLE_RATE: ${VIGIL_REVIEW_SAMPLE_RATE:-0.01}
+      VIGIL_SECURE_COOKIE: "0"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./artifacts:/artifacts:ro
+
+volumes:
+  db:

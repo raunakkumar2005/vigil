@@ -1,0 +1,31 @@
+# Overrides for a public server. Put the required values in .env:
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+services:
+  db:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+
+  api:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      DATABASE_URL: postgresql+psycopg://vigil:${POSTGRES_PASSWORD:?}@db:5432/vigil
+      VIGIL_ANALYST_PASSWORD: ${VIGIL_ANALYST_PASSWORD:?}
+      VIGIL_ADMIN_PASSWORD: ${VIGIL_ADMIN_PASSWORD:?}
+      VIGIL_API_KEY: ${VIGIL_API_KEY:?}
+      VIGIL_SECURE_COOKIE: "1"
+      # Only Caddy can reach this port, so its client address header is trusted.
+      FORWARDED_ALLOW_IPS: "*"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${VIGIL_DOMAIN:?} --to api:8000
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy:/data"]
+    depends_on: [api]
+
+volumes:
+  caddy:

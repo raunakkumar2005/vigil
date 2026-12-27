@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+node_modules/
+.npm-cache/
+frontend/dist/
+.env
+data/
+artifacts/
+vigil_artifacts/
+*.csv
+*.csv.gz
+*.parquet
+*.zip
+*.joblib
+*.pt

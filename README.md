@@ -2,6 +2,18 @@
 
 Vigil is a payment fraud detection project. A calibrated scorer is trained on Kaggle using the labelled IEEE-CIS Fraud Detection data. A FastAPI service scores transactions with it, stores every decision in PostgreSQL and queues uncertain cases for review. Analysts work the queue in a live React dashboard. A simulator replays the held-out transactions through the API in time order.
 
+**Live demo:** [vigil-rh7o.onrender.com](https://vigil-rh7o.onrender.com) (the first load can take two to three minutes while the free service wakes up)
+
+![Live feed of scored payments](images/live-feed.png)
+
+| Review queue | Case detail |
+| --- | --- |
+| ![Pending cases ordered by expected loss](images/review-queue.png) | ![Payment details, risk reasons and analyst decision](images/case-detail.png) |
+| **Performance** | **Policy** |
+| ![Precision-recall curve for a labelled replay](images/performance.png) | ![Threshold preview with expected costs](images/policy.png) |
+
+*Screenshots from a local replay of 1,000 held-out transactions.*
+
 ## Run on Kaggle
 
 1. In Kaggle, accept the IEEE-CIS Fraud Detection competition rules and attach the competition data to your notebook.
